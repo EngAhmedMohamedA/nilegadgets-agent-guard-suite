@@ -15,7 +15,7 @@ on:
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,8 +25,8 @@ jobs:
       - run: npm ci
       - name: Run repeated uncached eval
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: npx promptfoo eval --repeat 3 --no-cache -o results.json
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: npm run eval
       - run: npx tsx trace-checks.ts
       - name: Upload evaluation report
         if: always()

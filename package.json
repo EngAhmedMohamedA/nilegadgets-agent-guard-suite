@@ -6,8 +6,8 @@
   "scripts": {
     "trace": "tsx trace-checks.ts",
     "report": "tsx latency-report.ts results.json",
-    "eval": "promptfoo eval --repeat 3 --no-cache -o results.json",
-    "eval:regression": "promptfoo eval -c promptfoo-regression.yaml -o regression-results.json",
+    "eval": "promptfoo eval --env-file .env --repeat 3 --no-cache --max-concurrency 1 -o results.json",
+    "eval:regression": "promptfoo eval --env-file .env -c promptfoo-regression.yaml -o regression-results.json",
     "self-check": "node scripts/self-check.js"
   },
   "devDependencies": {

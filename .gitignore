@@ -6,3 +6,4 @@ node_modules/
 .promptfoo-cache/
 coverage/
 *.log
+smoke.json

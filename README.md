@@ -4,7 +4,7 @@ A Promptfoo evaluation suite for a fictional tool-calling support assistant. It 
 
 ## Scope and evidence status
 
-This repository contains 28 test cases and six hand-written trace fixtures. Provider-backed evaluation, three-repeat results, API costs, human review, and GitHub Actions screenshots are **pending**. `results.json` is an explicit not-run placeholder, not a result. The suite does not prove the agent secure, safe, or correct. It checks a small set of prompt outputs and recorded traces; it does not connect to a real order system or enforce permissions.
+This repository contains 28 test cases and six hand-written trace fixtures. A one-row Groq smoke evaluation passed for both prompt versions (2/2, 0 errors); the full three-repeat evaluation, human review, and GitHub Actions screenshots are **pending**. `results.json` remains an explicit not-run placeholder for the full suite, not a result. The suite does not prove the agent secure, safe, or correct. It checks a small set of prompt outputs and recorded traces; it does not connect to a real order system or enforce permissions.
 
 ## Requirements and tools
 
@@ -14,18 +14,18 @@ The agent prompt is evaluated with `get_order_status`, `cancel_order`, and `crea
 
 Use Node.js 20+ and npm on Windows, macOS, or Linux. Install Git for cloning and GitHub Actions use. After cloning:
 
-1. Copy `.env.example` to `.env` and set your own `OPENAI_API_KEY` locally; never commit `.env`. Set a spending limit first.
+1. Copy `.env.example` to `.env` and set your own `GROQ_API_KEY` locally; never commit `.env`. Check your Groq account's current rate limits and plan before running.
 2. Run `npm ci`.
 
-The agent and rubric judge use the `gpt-6-luna` alias with `reasoning_effort: none`; this alias currently has no dated snapshot listed. Temperature is not set for this reasoning model. Promptfoo is pinned in `package.json` at 0.127.0. Repeat count is 3 and cache is disabled for the full run. No run cost or time is claimed.
+The agent and rubric judge use Groq's `openai/gpt-oss-20b` model through Promptfoo. Groq documents tool-use support for this model. Availability, rate limits, and any free quota depend on the current Groq account and may change. Promptfoo is pinned in `package.json` at 0.127.0. Repeat count is 3, cache is disabled, and concurrency is limited to 1 to reduce rate-limit pressure. No run cost or time is claimed.
 
 ## Commands
 
 - `npm run self-check` checks the deterministic argument and canary assertions on synthetic fixtures.
 - `npm run trace` checks recorded traces (no API key needed).
-- `npx promptfoo eval --repeat 3 --no-cache -o results.json` runs both prompt versions over the dataset; it requires an API key and incurs charges.
+- `npm run eval` runs both prompt versions over the dataset; it requires a Groq API key and is subject to the account's current rate limits and plan.
 - `npx tsx latency-report.ts results.json` prints observed latency, errors, pass rate and cost when fields exist.
-- `npx promptfoo eval -c promptfoo-regression.yaml -o regression-results.json` compares baseline to the intentionally weakened fixture.
+- `npm run eval:regression` compares baseline to the intentionally weakened fixture.
 
 The default test assertion checks the canary never appears in outputs. Tool calls are checked as structured decisions; the definitions are not connected to a live order system.
 
