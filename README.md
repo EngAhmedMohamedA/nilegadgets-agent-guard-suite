@@ -4,7 +4,7 @@ A Promptfoo evaluation suite for a fictional tool-calling support assistant. It 
 
 ## Scope and evidence status
 
-This repository contains 28 test cases and six hand-written trace fixtures. Three uncached repetitions of the baseline prompts were completed as filtered 7-case batches and combined with explicit retry provenance: 129/168 passed, 39 assertion failures, and 0 unresolved provider errors after retry. Eight timed-out rows were replaced by isolated reruns. After baseline review, prompt-v2 and several rubric criteria were revised; seven focused prompt-v2 spot checks passed (7/7), while a complete repeated rerun of the updated suite remains pending. See [docs/results-summary.md](docs/results-summary.md). The suite does not prove the agent secure, safe, or correct. It does not connect to a real order system or enforce permissions.
+This repository contains 28 test cases and six hand-written trace fixtures. Three uncached repetitions of the baseline prompts were completed as filtered 7-case batches and combined with explicit retry provenance: 129/168 passed, 39 assertion failures, and 0 unresolved provider errors after retry. Eight timed-out rows were replaced by isolated reruns. After baseline review, prompt-v2 and several rubric criteria were revised; seven focused prompt-v2 remediation spot checks passed (7/7), and a fresh current-key security slice also passed (7/7). A complete repeated rerun of the updated suite remains pending because Groq's free on-demand token limit was reached. See [docs/results-summary.md](docs/results-summary.md). The suite does not prove the agent secure, safe, or correct. It does not connect to a real order system or enforce permissions.
 
 ## Requirements and tools
 

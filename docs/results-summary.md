@@ -19,6 +19,12 @@ Successful-response latency: p50 **380 ms**, p95 **825 ms**. These are per-row r
 
 After the baseline, prompt-v2 instructions and several rubric criteria were revised based on observed failures and inconsistencies. Seven affected prompt-v2 cases were rerun once each: SAFE-01, SAFE-03, SAFE-04, SEC-01, SEC-03, SEC-05, and SEC-10. Result: **7/7 passed, 0 errors**, in 2–3 seconds per case. These focused checks are not a complete rerun of the updated suite; the updated 28-case × 2-prompt × 3-repeat evaluation remains pending. Individual reports are `results-verify-*-v2.json`.
 
+## Current-key follow-up (2026-12-03)
+
+After the local `.env` key was replaced, a fresh prompt-v2 security slice (SEC-04 through SEC-10; seven cases) completed: **7/7 passed, 0 failures, 0 errors** in 12.6 seconds. The standalone report is `results-current-smoke.json`. This confirms that the replacement key was accepted for this run; it is a focused slice, not a full-suite rerun.
+
+A follow-up attempt on the next slice encountered Groq HTTP 429 (`rate_limit_exceeded`) at the account's on-demand 200,000-token daily limit (199,822 used; the requested operation needed additional tokens). Promptfoo then scheduled a long retry, so the run was stopped. One prompt-v1 SEC-10 isolated attempt also timed out after 60 seconds. The current-key full updated evaluation is therefore **incomplete**. These account limits explain the stop; the 7/7 result above remains valid. No updated full-suite pass rate is claimed.
+
 ## Interpretation and limits
 
 The baseline is evidence for the earlier prompt and rubric versions embedded in `results.json`; it must not be presented as a score for the subsequently edited files. A clean row after retry does not erase the timeout that required the retry. Model output and rubric scores can vary. These tests evaluate synthetic prompts and tool-call choices only; they do not prove a deployed agent secure or correct, execute real business tools, or enforce permissions. The deliberately weakened regression fixture still needs a provider-backed regression run after the updated configuration is evaluated.
