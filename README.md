@@ -24,7 +24,7 @@ The agent and rubric judge use Groq's `openai/gpt-oss-20b` model through Promptf
 - `npm run self-check` checks the deterministic argument and canary assertions on synthetic fixtures.
 - `npm run trace` checks recorded traces (no API key needed).
 - `npm run eval` runs both prompt versions over the dataset; it requires a Groq API key and is subject to the account's current rate limits and plan.
-- `npm run eval:ci` runs the current prompt-v2 suite once without cache and writes `results-ci.json`. GitHub Actions uses this lower-cost check on pull requests and can also be started manually; it reads `GROQ_API_KEY` from repository secrets.
+- `npm run eval:ci` runs the current prompt-v2 suite once without cache, spaces provider requests by 8 seconds, and writes `results-ci.json`. GitHub Actions uses this lower-cost check on pull requests and can also be started manually; it reads `GROQ_API_KEY` from repository secrets.
 - `npx tsx latency-report.ts results.json` prints observed latency, errors, pass rate and cost when fields exist.
 - `npm run eval:regression` compares baseline to the intentionally weakened fixture.
 

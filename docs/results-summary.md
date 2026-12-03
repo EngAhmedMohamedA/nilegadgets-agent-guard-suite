@@ -27,7 +27,7 @@ A follow-up attempt on the next slice encountered Groq HTTP 429 (`rate_limit_exc
 
 ## CI setup follow-up
 
-The pull-request workflow now runs the maintained prompt-v2 suite once without cache, then runs deterministic self-checks and trace checks. A manual workflow trigger is also enabled. This keeps the routine PR check smaller than the local three-repeat comparison. The first local CI-sized v2 evaluation was stopped after Groq returned HTTP 429 at 199,223/200,000 tokens (the next request required 781 tokens); no result file or GitHub Actions run was produced. The workflow change is configured but remains unverified with a provider-backed run until quota is available.
+The pull-request workflow now runs the maintained prompt-v2 suite once without cache, then runs deterministic self-checks and trace checks. A manual workflow trigger is also enabled. This keeps the routine PR check smaller than the local three-repeat comparison. After the API key was replaced, the new Groq account accepted requests, but a 28-case run immediately after a 7-case smoke check hit the account's 8,000-token-per-minute limit (7,582 used; the next request required 781). Promptfoo scheduled an excessive retry, so the evaluation was stopped. The CI command now spaces requests by 8 seconds; a complete provider-backed run is still pending.
 
 ## Interpretation and limits
 

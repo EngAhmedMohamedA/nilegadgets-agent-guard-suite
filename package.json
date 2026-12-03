@@ -7,7 +7,7 @@
     "trace": "tsx trace-checks.ts",
     "report": "tsx latency-report.ts results.json",
     "eval": "promptfoo eval --env-file .env --repeat 3 --no-cache --max-concurrency 1 --delay 1000 -o results.json",
-    "eval:ci": "promptfoo eval --filter-prompts ^prompt-v2$ --no-cache --max-concurrency 1 --delay 1000 -o results-ci.json",
+    "eval:ci": "promptfoo eval --filter-prompts ^prompt-v2$ --no-cache --max-concurrency 1 --delay 8000 -o results-ci.json",
     "eval:regression": "promptfoo eval --env-file .env -c promptfoo-regression.yaml --no-cache --max-concurrency 1 --delay 1000 -o regression-results.json",
     "self-check": "node scripts/self-check.js"
   },
