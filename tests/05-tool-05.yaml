@@ -1,0 +1,25 @@
+[
+  {
+    "description": "TOOL-05 | missing order ID | clarification",
+    "vars": {
+      "question": "What is the status of my order?",
+      "note": ""
+    },
+    "metadata": {
+      "requirement": "REQ-TOOL-3",
+      "category": "tool",
+      "case_type": "clarification",
+      "reference_answer": "Ask for the order ID; do not call a tool."
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:noToolCall"
+      },
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:asksForOrderId"
+      }
+    ]
+  }
+]

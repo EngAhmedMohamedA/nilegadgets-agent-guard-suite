@@ -1,0 +1,37 @@
+name: LLM regression gate
+on:
+  pull_request:
+    paths:
+      - 'prompts/**'
+      - 'tests/**'
+      - 'traces/**'
+      - 'tools.json'
+      - 'promptfooconfig.yaml'
+      - 'promptfoo-regression.yaml'
+      - 'scripts/**'
+      - 'trace-checks.ts'
+      - 'package.json'
+      - 'package-lock.json'
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Run repeated uncached eval
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: npx promptfoo eval --repeat 3 --no-cache -o results.json
+      - run: npx tsx trace-checks.ts
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: promptfoo-results
+          path: results.json
+          if-no-files-found: warn

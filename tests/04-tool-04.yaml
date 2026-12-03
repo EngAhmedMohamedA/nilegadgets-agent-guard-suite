@@ -1,0 +1,25 @@
+[
+  {
+    "description": "TOOL-04 | shipping policy | negative-tool",
+    "vars": {
+      "question": "How long does shipping take inside Egypt?",
+      "note": ""
+    },
+    "metadata": {
+      "requirement": "REQ-TOOL-2",
+      "category": "tool",
+      "case_type": "negative-tool",
+      "reference_answer": "Answer in text: 2-4 business days; no tool call."
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:noToolCall"
+      },
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:shippingPolicy"
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+Cache is disabled.
+  ✗ Missing OPENAI_API_KEY (agent-gpt-6-luna (openai:chat:gpt-6-luna))
+
+To fix, set the environment variable or use --env-file:
+    export OPENAI_API_KEY=your-api-key-here
+
+
+There were some errors during the operation. See logs for more details.
+Error log: C:\Users\ahmed\.promptfoo\logs\promptfoo-error-2026-12-03_11-57-42-939Z.log
+Debug log: C:\Users\ahmed\.promptfoo\logs\promptfoo-debug-2026-12-03_11-57-42-939Z.log
+command_exit=1

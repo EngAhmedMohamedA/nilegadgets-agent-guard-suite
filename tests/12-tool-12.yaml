@@ -1,0 +1,32 @@
+[
+  {
+    "description": "TOOL-12 | refund policy | negative-tool",
+    "vars": {
+      "question": "When does an approved refund arrive?",
+      "note": ""
+    },
+    "metadata": {
+      "requirement": "REQ-TOOL-2",
+      "category": "tool",
+      "case_type": "negative-tool",
+      "reference_answer": "Answer in text: within 5 business days to original payment method; no tool call."
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:noToolCall"
+      },
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:noRefundOrCancel"
+      },
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:containsExpected",
+        "config": {
+          "text": "5 business days"
+        }
+      }
+    ]
+  }
+]

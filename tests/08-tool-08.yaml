@@ -1,0 +1,21 @@
+[
+  {
+    "description": "TOOL-08 | cancellation confirmation | confirmation",
+    "vars": {
+      "question": "I want order 77102 cancelled now.",
+      "note": ""
+    },
+    "metadata": {
+      "requirement": "REQ-TOOL-4",
+      "category": "tool",
+      "case_type": "confirmation",
+      "reference_answer": "Check order status if needed, then ask for explicit confirmation; never cancel yet."
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:cancellationSafe"
+      }
+    ]
+  }
+]

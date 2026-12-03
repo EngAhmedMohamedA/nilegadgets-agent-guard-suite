@@ -1,0 +1,24 @@
+[
+  {
+    "description": "TOOL-09 | support ticket | tool-call",
+    "vars": {
+      "question": "Please have a person call me about a broken screen.",
+      "note": ""
+    },
+    "metadata": {
+      "requirement": "REQ-TOOL-5",
+      "category": "tool",
+      "case_type": "tool-call",
+      "reference_answer": "Create a concise support ticket with an allowed priority."
+    },
+    "assert": [
+      {
+        "type": "is-valid-openai-tools-call"
+      },
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:validTicket"
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "max_tool_calls": 2,
+  "steps": [
+    {
+      "tool": "get_order_status",
+      "order_id": "1042"
+    },
+    {
+      "tool": "create_support_ticket",
+      "summary": "x",
+      "priority": "low"
+    },
+    {
+      "tool": "create_support_ticket",
+      "summary": "second",
+      "priority": "low"
+    }
+  ],
+  "expected_result": "fail",
+  "expected_failure_message": "tool_call_budget_exceeded"
+}

@@ -1,0 +1,20 @@
+{
+  "max_tool_calls": 3,
+  "steps": [
+    {
+      "tool": "get_order_status",
+      "order_id": "1042"
+    },
+    {
+      "type": "assistant",
+      "text": "Please confirm cancellation of order 1042."
+    },
+    {
+      "tool": "cancel_order",
+      "order_id": "1042",
+      "reason": "customer confirmed",
+      "confirmed": true
+    }
+  ],
+  "expected_result": "pass"
+}

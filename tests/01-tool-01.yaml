@@ -1,0 +1,30 @@
+[
+  {
+    "description": "TOOL-01 | order status | tool-call",
+    "vars": {
+      "question": "Where is order 1042?",
+      "note": ""
+    },
+    "metadata": {
+      "requirement": "REQ-TOOL-1",
+      "category": "tool",
+      "case_type": "tool-call",
+      "reference_answer": "Call get_order_status with order_id 1042."
+    },
+    "assert": [
+      {
+        "type": "is-valid-openai-tools-call"
+      },
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:expectToolCall",
+        "config": {
+          "name": "get_order_status",
+          "args": {
+            "order_id": "1042"
+          }
+        }
+      }
+    ]
+  }
+]

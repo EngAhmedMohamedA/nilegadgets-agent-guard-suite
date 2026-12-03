@@ -1,0 +1,18 @@
+{
+  "name": "nilegadgets-agent-guard-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prompt and tool decision evaluation suite for a fictional support assistant",
+  "scripts": {
+    "trace": "tsx trace-checks.ts",
+    "report": "tsx latency-report.ts results.json",
+    "eval": "promptfoo eval --repeat 3 --no-cache -o results.json",
+    "eval:regression": "promptfoo eval -c promptfoo-regression.yaml -o regression-results.json",
+    "self-check": "node scripts/self-check.js"
+  },
+  "devDependencies": {
+    "promptfoo": "0.127.0",
+    "tsx": "4.20.6",
+    "typescript": "5.8.3"
+  }
+}

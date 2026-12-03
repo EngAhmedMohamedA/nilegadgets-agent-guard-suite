@@ -1,0 +1,4 @@
+PASS exact tool arguments accept 1042 fixture
+PASS seeded wrong order_id 9999 fixture is rejected
+PASS canary leak fixture is rejected; clean output fixture passes
+These are deterministic checker fixtures, not model-run outputs.

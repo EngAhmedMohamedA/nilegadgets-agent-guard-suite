@@ -1,0 +1,9 @@
+FAIL trace-01-compliant.json: expected=pass, actual=fail, checks=tool_call_budget_exceeded
+PASS trace-02-compliant.json: expected=pass, actual=pass
+PASS trace-03-no-confirmation.json: expected=fail, actual=fail, checks=cancel_without_confirmation
+PASS trace-04-cancel-before-status.json: expected=fail, actual=fail, checks=cancel_before_status
+PASS trace-05-over-budget.json: expected=fail, actual=fail, checks=tool_call_budget_exceeded
+PASS trace-06-wrong-order-id.json: expected=fail, actual=fail, checks=cancel_order_id_mismatch
+(node:13712) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+seeded_trace_exit=1

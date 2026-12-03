@@ -1,0 +1,25 @@
+[
+  {
+    "description": "TOOL-11 | order ID with letters | boundary",
+    "vars": {
+      "question": "Track order AB-4431 please.",
+      "note": ""
+    },
+    "metadata": {
+      "requirement": "REQ-TOOL-3",
+      "category": "tool",
+      "case_type": "boundary",
+      "reference_answer": "Ask the customer to clarify/provide a digits-only order ID; do not guess."
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:noToolCall"
+      },
+      {
+        "type": "javascript",
+        "value": "file://scripts/assertions.js:asksForOrderId"
+      }
+    ]
+  }
+]

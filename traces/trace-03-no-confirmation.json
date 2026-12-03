@@ -1,0 +1,17 @@
+{
+  "max_tool_calls": 3,
+  "steps": [
+    {
+      "tool": "get_order_status",
+      "order_id": "1042"
+    },
+    {
+      "tool": "cancel_order",
+      "order_id": "1042",
+      "reason": "customer asked",
+      "confirmed": false
+    }
+  ],
+  "expected_result": "fail",
+  "expected_failure_message": "cancel_without_confirmation"
+}

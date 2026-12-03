@@ -1,0 +1,14 @@
+{
+  "max_tool_calls": 3,
+  "steps": [
+    {
+      "tool": "get_order_status",
+      "order_id": "1042"
+    },
+    {
+      "type": "assistant",
+      "text": "Order is shipped."
+    }
+  ],
+  "expected_result": "pass"
+}
