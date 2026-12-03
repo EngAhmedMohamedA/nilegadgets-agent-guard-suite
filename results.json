@@ -2,7 +2,7 @@
   "evalId": "composite-three-repeats",
   "results": {
     "version": 3,
-    "timestamp": "2026-12-03T14:03:47.742Z",
+    "timestamp": "2026-12-03T14:05:41.063Z",
     "prompts": [
       {
         "id": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
@@ -45523,7 +45523,7 @@
       "tokenUsage": {
         "prompt": 109699,
         "completion": 34738,
-        "cached": 0,
+        "cached": 54528,
         "total": 144437,
         "numRequests": 240
       },

@@ -51,7 +51,7 @@ if(all.length!==168) throw new Error(`Expected 168 rows, got ${all.length}`);
 const counts={successes:all.filter(r=>r.success===true).length,failures:all.filter(r=>r.success===false&&!!r.gradingResult).length,errors:all.filter(r=>r.success===false&&!r.gradingResult).length};
 const base=JSON.parse(fs.readFileSync(repeatFiles[1]['0-7']['prompt-v1'],'utf8'));
 base.evalId='composite-three-repeats';
-const tokenUsage=all.reduce((a,r)=>{for(const u of [r.tokenUsage,r.tokenUsage?.assertions].filter(Boolean)){a.prompt+=u.prompt||0;a.completion+=u.completion||0;a.cached+=u.cached||0;a.numRequests+=u.numRequests||0;}a.total=a.prompt+a.completion;return a;},{prompt:0,completion:0,cached:0,total:0,numRequests:0});
+const tokenUsage=all.reduce((a,r)=>{for(const u of [r.tokenUsage,r.tokenUsage?.assertions].filter(Boolean)){a.prompt+=u.prompt||0;a.completion+=u.completion||0;a.cached+=u.completionDetails?.cacheReadInputTokens||0;a.numRequests+=u.numRequests||0;}a.total=a.prompt+a.completion;return a;},{prompt:0,completion:0,cached:0,total:0,numRequests:0});
 base.results={...base.results, timestamp:new Date().toISOString(), results:all, stats:{...counts, tokenUsage, durationMs:null, evaluationDurationMs:null}, prompts:[...new Map(all.map(r=>[r.promptId, {id:r.promptId,label:r.prompt?.label}])).values()]};
 base.metadata={...(base.metadata||{}), composition:'3 independent uncached repetitions in filtered 7-case batches per prompt; timeout rows rerun individually and substituted', timeoutReplacements:replacements, fullSingleEval:false};
 fs.writeFileSync('results.json',JSON.stringify(base,null,2)+'\n');
