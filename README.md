@@ -11,7 +11,7 @@ The agent prompt is evaluated with `get_order_status`, `cancel_order`, and `crea
 
 ## Prerequisites and setup
 
-Use Node.js 20+ and npm on Windows, macOS, or Linux. Install Git for cloning and GitHub Actions use. After cloning:
+Use Node.js 24.15+ and npm on Windows, macOS, or Linux. Install Git for cloning and GitHub Actions use. After cloning:
 
 1. Copy `.env.example` to `.env` and set your own `GROQ_API_KEY` locally; never commit `.env`. Check your Groq account's current rate limits and plan before running.
 2. Run `npm ci`.
