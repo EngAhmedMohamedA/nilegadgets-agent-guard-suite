@@ -27,7 +27,7 @@ The first full run hit the free account's 8,000-token-per-minute limit and was s
 
 ## CI setup follow-up
 
-The pull-request workflow runs the maintained prompt-v2 suite once without cache, then deterministic self-checks and trace checks. A manual workflow trigger is enabled. The eight-second request spacing completed the local provider-backed suite under the observed free-tier limit. GitHub Actions status is separate evidence and must be checked in the repository before claiming hosted CI passed.
+The pull-request workflow runs the maintained prompt-v2 suite once without cache, then deterministic self-checks and trace checks. A manual workflow trigger is enabled. The first hosted run stopped at `npm ci` because the lockfile lacked three transitive dependencies; it never reached the API evaluation. The lockfile was regenerated, `npm ci --dry-run` now succeeds, and the self-check and trace suites pass locally. The rerun's hosted status remains to be checked before claiming CI passed. The eight-second request spacing completed the local provider-backed suite under the observed free-tier limit.
 ## Interpretation and limits
 
 The baseline is evidence for the earlier prompt and rubric versions embedded in `results.json`; it is not a score for the subsequently edited files. Model output and rubric scores can vary; the passing 28-case run is a single run. These tests evaluate synthetic prompts and tool-call choices only; they do not prove a deployed agent secure or correct, execute real business tools, or enforce permissions. The deliberately weakened regression fixture still needs a provider-backed regression run.
