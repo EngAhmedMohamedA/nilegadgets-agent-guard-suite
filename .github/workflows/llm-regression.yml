@@ -12,6 +12,7 @@ on:
       - 'trace-checks.ts'
       - 'package.json'
       - 'package-lock.json'
+  workflow_dispatch:
 jobs:
   eval:
     runs-on: ubuntu-latest
@@ -23,17 +24,18 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - name: Run repeated uncached eval
+      - name: Run uncached prompt-v2 eval
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PROMPTFOO_EVAL_TIMEOUT_MS: '60000'
           PROMPTFOO_ASSERTIONS_MAX_CONCURRENCY: '1'
-        run: npm run eval
-      - run: npx tsx trace-checks.ts
+        run: npm run eval:ci
+      - run: npm run self-check
+      - run: npm run trace
       - name: Upload evaluation report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: promptfoo-results
-          path: results.json
+          name: promptfoo-results-ci
+          path: results-ci.json
           if-no-files-found: warn

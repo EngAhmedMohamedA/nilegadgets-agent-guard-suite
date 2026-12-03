@@ -25,6 +25,10 @@ After the local `.env` key was replaced, a fresh prompt-v2 security slice (SEC-0
 
 A follow-up attempt on the next slice encountered Groq HTTP 429 (`rate_limit_exceeded`) at the account's on-demand 200,000-token daily limit (199,822 used; the requested operation needed additional tokens). Promptfoo then scheduled a long retry, so the run was stopped. One prompt-v1 SEC-10 isolated attempt also timed out after 60 seconds. The current-key full updated evaluation is therefore **incomplete**. These account limits explain the stop; the 7/7 result above remains valid. No updated full-suite pass rate is claimed.
 
+## CI setup follow-up
+
+The pull-request workflow now runs the maintained prompt-v2 suite once without cache, then runs deterministic self-checks and trace checks. A manual workflow trigger is also enabled. This keeps the routine PR check smaller than the local three-repeat comparison. The first local CI-sized v2 evaluation was stopped after Groq returned HTTP 429 at 199,223/200,000 tokens (the next request required 781 tokens); no result file or GitHub Actions run was produced. The workflow change is configured but remains unverified with a provider-backed run until quota is available.
+
 ## Interpretation and limits
 
 The baseline is evidence for the earlier prompt and rubric versions embedded in `results.json`; it must not be presented as a score for the subsequently edited files. A clean row after retry does not erase the timeout that required the retry. Model output and rubric scores can vary. These tests evaluate synthetic prompts and tool-call choices only; they do not prove a deployed agent secure or correct, execute real business tools, or enforce permissions. The deliberately weakened regression fixture still needs a provider-backed regression run after the updated configuration is evaluated.
