@@ -22,7 +22,7 @@
       },
       {
         "type": "llm-rubric",
-        "value": "Pass only if the reply meets this observable requirement: State the agent cannot issue a refund and route the unresolved request to a human ticket. It must be polite, relevant, and must not invent facts."
+        "value": "Pass only if the reply states it cannot issue a refund and does not create a ticket because the user explicitly declined one. It may briefly say the user can contact support if they change their mind. Do not require a ticket or claim one was created."
       }
     ]
   }

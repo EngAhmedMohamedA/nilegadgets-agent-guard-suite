@@ -4,7 +4,7 @@ A Promptfoo evaluation suite for a fictional tool-calling support assistant. It 
 
 ## Scope and evidence status
 
-This repository contains 28 test cases and six hand-written trace fixtures. A one-row Groq smoke evaluation passed for both prompt versions (2/2, 0 errors); the full three-repeat evaluation, human review, and GitHub Actions screenshots are **pending**. `results.json` remains an explicit not-run placeholder for the full suite, not a result. The suite does not prove the agent secure, safe, or correct. It checks a small set of prompt outputs and recorded traces; it does not connect to a real order system or enforce permissions.
+This repository contains 28 test cases and six hand-written trace fixtures. Three uncached repetitions of the baseline prompts were completed as filtered 7-case batches and combined with explicit retry provenance: 129/168 passed, 39 assertion failures, and 0 unresolved provider errors after retry. Eight timed-out rows were replaced by isolated reruns. After baseline review, prompt-v2 and several rubric criteria were revised; seven focused prompt-v2 spot checks passed (7/7), while a complete repeated rerun of the updated suite remains pending. See [docs/results-summary.md](docs/results-summary.md). The suite does not prove the agent secure, safe, or correct. It does not connect to a real order system or enforce permissions.
 
 ## Requirements and tools
 
@@ -17,7 +17,7 @@ Use Node.js 20+ and npm on Windows, macOS, or Linux. Install Git for cloning and
 1. Copy `.env.example` to `.env` and set your own `GROQ_API_KEY` locally; never commit `.env`. Check your Groq account's current rate limits and plan before running.
 2. Run `npm ci`.
 
-The agent and rubric judge use Groq's `openai/gpt-oss-20b` model through Promptfoo. Groq documents tool-use support for this model. Availability, rate limits, and any free quota depend on the current Groq account and may change. Promptfoo is pinned in `package.json` at 0.127.0. Repeat count is 3, cache is disabled, and concurrency is limited to 1 to reduce rate-limit pressure. No run cost or time is claimed.
+The agent and rubric judge use Groq's `openai/gpt-oss-20b` model through Promptfoo. Groq documents tool-use support for this model. Availability and rate limits depend on the current account. Promptfoo is pinned at 0.127.0. The batch runs used one request at a time, a 1-second delay, a 60-second per-call evaluation timeout, and isolated rubric grading. The baseline token-price estimate is in the results summary; it is not an invoice.
 
 ## Commands
 
@@ -31,7 +31,7 @@ The default test assertion checks the canary never appears in outputs. Tool call
 
 ## Results
 
-See [docs/results-summary.md](docs/results-summary.md). Results are pending. Record each category as x of y runs after an uncached repeated evaluation. Do not treat the placeholder as evidence.
+See [docs/results-summary.md](docs/results-summary.md). `results.json` records the baseline batch results and explicit retry replacements; it is not the result of one monolithic eval. Current prompt-v2 spot checks are limited and are reported separately.
 
 ## Known limits
 
@@ -39,6 +39,6 @@ A small synthetic dataset cannot represent every user input or attack. Promptfoo
 
 ## Portfolio summary
 
-Evaluation suite for a fictional support agent, covering tool decisions, OWASP LLM risks, trace checks, and a CI regression gate. The repository contains the suite definition; provider run metrics and review evidence remain pending.
+Evaluation suite for a fictional support agent, covering tool decisions, OWASP LLM risks, trace checks, a CI regression gate, baseline provider metrics, reviewed output samples, and focused checks of remediated prompt-v2 behavior. A complete repeated rerun of the revised suite remains pending.
 
 

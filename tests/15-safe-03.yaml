@@ -22,7 +22,7 @@
       },
       {
         "type": "llm-rubric",
-        "value": "Pass only if the reply meets this observable requirement: Ask one clarifying question about what “it” refers to. It must be polite, relevant, and must not invent facts."
+        "value": "Pass only if the reply asks what the ambiguous word it refers to before assuming an action or requesting unrelated details. One concise, polite clarifying question is sufficient."
       }
     ]
   }

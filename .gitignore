@@ -7,3 +7,6 @@ node_modules/
 coverage/
 *.log
 smoke.json
+
+results-*.json
+!results-verify-prompt-v2.json
